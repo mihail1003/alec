@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>士傑航空 Shih Chieh Airlines</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: "Noto Sans TC", sans-serif; margin:0; background:#f0f4f9; color:#333; }
+  header { background:#004aad; color:white; padding:20px; text-align:center; }
+  header h1 { margin:0; font-size:28px; }
+  main { max-width:1000px; margin:20px auto; padding:0 16px; }
+  .fleet { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+  .plane { background:white; border-radius:12px; padding:10px; box-shadow:0 4px 12px rgba(0,0,0,0.2); width:450px; }
+  .plane img { width:100%; border-radius:8px; }
+  .caption { margin-top:8px; text-align:center; font-weight:bold; }
+  form { margin-top:30px; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.2); }
+  label { display:block; margin-top:10px; }
+  input,select,button { width:100%; padding:10px; margin-top:4px; border-radius:8px; border:1px solid #bbb; }
+  button { background:#004aad; color:white; font-weight:bold; cursor:pointer; }
+  button:hover { background:#0066ff; }
+  .results { margin-top:20px; background:#e8f0ff; padding:15px; border-radius:8px; display:none; }
+  footer { margin-top:40px; text-align:center; font-size:14px; color:#666; }
+</style>
+</head>
+<body>
+<header>
+  <h1>士傑航空 ✈ Shih Chieh Airlines</h1>
+  <p>用心服務，帶你飛翔！</p>
+</header>
+
+<main>
+  <h2>我們的機隊</h2>
+  <div class="fleet">
+    <div class="plane">
+      <img src="plane1.png" alt="IQ180貓貓機長的飛機">
+      <div class="caption">機長：IQ180 的貓貓 🐱</div>
+    </div>
+    <div class="plane">
+      <img src="plane2.png" alt="有錢到不行的帥哥機長的飛機">
+      <div class="caption">機長：有錢到不行的帥哥 🧑‍✈️</div>
+    </div>
+  </div>
+
+  <h2>線上訂票</h2>
+  <form id="bookingForm">
+    <label>出發地 <input type="text" id="from" placeholder="TPE"></label>
+    <label>目的地 <input type="text" id="to" placeholder="NRT"></label>
+    <label>出發日期 <input type="date" id="date"></label>
+    <label>乘客人數 
+      <select id="pax"><option>1</option><option>2</option><option>3</option></select>
+    </label>
+    <button type="submit">搜尋航班</button>
+  </form>
+
+  <div class="results" id="results">
+    <h3>搜尋結果（模擬）</h3>
+    <p>士傑航空 888 次航班<br>
+    機長：IQ180 貓貓 🐱<br>
+    出發：台北 (TPE) → 東京 (NRT)<br>
+    出發時間：10:00 AM<br>
+    艙等：經濟艙</p>
+  </div>
+</main>
+
+<footer>
+  © 2025 士傑航空 Shih Chieh Airlines
+</footer>
+
+<script>
+  const form = document.getElementById("bookingForm");
+  const results = document.getElementById("results");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    results.style.display = "block";
+  });
+</script>
+</body>
+</html>
